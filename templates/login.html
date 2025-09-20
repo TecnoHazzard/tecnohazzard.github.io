@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[70vh] w-full">
+  <div class="w-full max-w-sm">
+
+    {# Mostrar mensajes flash #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="mb-4">
+          {% for category, message in messages %}
+            <div class="p-3 rounded text-sm
+                        {% if category == 'error' %} bg-red-100 text-red-700 {% endif %}
+                        {% if category == 'success' %} bg-green-100 text-green-700 {% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST"
+          class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-md w-full">
+      
+      <h2 class="text-2xl font-bold mb-4 text-center">Login</h2>
+
+      <label class="block mb-2">Usuario:</label>
+      <input type="text" name="username" required
+             class="w-full p-2 mb-4 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+      
+      <label class="block mb-2">Contraseña:</label>
+      <input type="password" name="password" required
+             class="w-full p-2 mb-6 border rounded dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200" />
+      
+      <button type="submit"
+              class="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600 w-full">
+        Ingresar
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

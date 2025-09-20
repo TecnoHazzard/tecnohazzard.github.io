@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Gestión de Clientes{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 flex flex-col items-center p-6 transition-colors duration-300 min-h-screen">
+
+
+</nav>
+
+
+  <main class="w-full max-w-5xl flex-grow">
+    {% block content %}
+    <!-- Aquí va el contenido de cada página -->
+    {% endblock %}
+  </main>
+
+  <footer class="mt-8 text-center text-gray-500 dark:text-gray-400">
+    &copy; 2025 Tecno Hazard
+  </footer>
+  <script>
+  // Esperar 2 segundos y luego ocultar los mensajes flash
+  setTimeout(() => {
+    const mensajes = document.querySelectorAll('.flash-message');
+    mensajes.forEach(msg => {
+      msg.style.transition = 'opacity 0.5s ease';
+      msg.style.opacity = '0';
+      setTimeout(() => msg.remove(), 500); // Elimina del DOM luego de la animación
+    });
+  }, 2000);
+</script>
+
+</body>
+</html>
